@@ -1,0 +1,33 @@
+name: Scheduled Trace lead job
+
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: "Search query"
+        required: true
+        default: '"klinik kecantikan" "Surabaya" "WhatsApp" "konsultasi" -lowongan'
+      niche_pack:
+        description: "Niche pack id"
+        required: true
+        default: "high_ticket_local"
+  schedule:
+    - cron: "0 2 * * 1"
+
+jobs:
+  trigger-lead-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger hosted backend
+        env:
+          BACKEND_API_URL: ${{ secrets.BACKEND_API_URL }}
+          QUERY: ${{ github.event.inputs.query || '"klinik kecantikan" "Surabaya" "WhatsApp" "konsultasi" -lowongan' }}
+          NICHE_PACK: ${{ github.event.inputs.niche_pack || 'high_ticket_local' }}
+        run: |
+          if [ -z "$BACKEND_API_URL" ]; then
+            echo "BACKEND_API_URL is not configured. This workflow is optional and requires a reachable backend."
+            exit 0
+          fi
+          curl -sS -X POST "$BACKEND_API_URL/api/jobs" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"$QUERY\",\"niche_pack\":\"$NICHE_PACK\",\"niche\":\"aesthetic clinic\",\"city\":\"Surabaya\",\"country\":\"Indonesia\",\"max_results\":50,\"min_score\":70}"
