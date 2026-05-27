@@ -8,7 +8,7 @@ const activeStatuses = new Set(["queued", "searching", "crawling", "extracting",
 export function JobProgress({ job }: { job: Job | null }) {
   if (!job) {
     return (
-      <div className="rounded-lg border border-white/10 bg-zinc-900 p-5">
+      <div className="rounded-lg border border-white/10 bg-zinc-900 p-4 sm:p-5">
         <div className="h-5 w-32 rounded bg-white/10" />
         <div className="mt-4 h-2 rounded bg-white/10" />
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -25,12 +25,12 @@ export function JobProgress({ job }: { job: Job | null }) {
     job.status === "completed" ? <CheckCircle2 size={16} /> : job.status === "failed" ? <AlertTriangle size={16} /> : <Loader2 size={16} className="animate-spin" />;
 
   return (
-    <div className="rounded-lg border border-white/10 bg-zinc-900 p-5">
+    <div className="min-w-0 rounded-lg border border-white/10 bg-zinc-900 p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <span className="text-zinc-400">{icon}</span>
-          <div>
-            <p className="text-sm font-medium text-zinc-100">{job.query}</p>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-medium text-zinc-100">{job.query}</p>
             <p className="text-xs text-zinc-500">
               {job.processed_urls} / {job.total_urls || 0} URLs processed
             </p>

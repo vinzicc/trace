@@ -45,9 +45,9 @@ export function JobForm({ packs, value, loading, onChange, onSubmit }: Props) {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-lg border border-white/10 bg-zinc-900 p-5">
-      <div className="grid gap-4 lg:grid-cols-[1.2fr_2fr]">
-        <div>
+    <form onSubmit={submit} className="min-w-0 rounded-lg border border-white/10 bg-zinc-900 p-4 sm:p-5">
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="min-w-0">
           <label className="mb-2 block text-xs font-medium uppercase text-zinc-500">Niche pack</label>
           <Select value={value.niche_pack} onChange={(event) => changePack(event.target.value)}>
             {packs.map((pack) => (
@@ -58,7 +58,7 @@ export function JobForm({ packs, value, loading, onChange, onSubmit }: Props) {
           </Select>
           {selectedPack ? <p className="mt-3 text-sm leading-6 text-zinc-400">{selectedPack.description}</p> : null}
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="mb-2 block text-xs font-medium uppercase text-zinc-500">Niche template</label>
           <Select
             value={selectedTemplate?.id || ""}
@@ -78,7 +78,7 @@ export function JobForm({ packs, value, loading, onChange, onSubmit }: Props) {
         </div>
       </div>
       <div className="mt-4">
-        <div>
+        <div className="min-w-0">
           <label className="mb-2 block text-xs font-medium uppercase text-zinc-500">Search query</label>
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-3 text-zinc-600" size={16} />
@@ -86,12 +86,12 @@ export function JobForm({ packs, value, loading, onChange, onSubmit }: Props) {
               value={value.query}
               onChange={(event) => update({ query: event.target.value })}
               placeholder='"klinik kecantikan" "Surabaya" "WhatsApp" "konsultasi" -lowongan'
-              className="h-12 w-full rounded-md border border-white/10 bg-zinc-950 pl-10 pr-3 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-violet-400/60"
+              className="min-h-12 w-full min-w-0 rounded-md border border-white/10 bg-zinc-950 py-3 pl-10 pr-3 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-violet-400/60"
             />
           </div>
         </div>
       </div>
-      <div className="mt-4 grid gap-3 md:grid-cols-5">
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <Input placeholder="Niche" value={value.niche || ""} onChange={(event) => update({ niche: event.target.value })} />
         <Input placeholder="City" value={value.city || ""} onChange={(event) => update({ city: event.target.value })} />
         <Input placeholder="Country" value={value.country || ""} onChange={(event) => update({ country: event.target.value })} />
@@ -110,8 +110,8 @@ export function JobForm({ packs, value, loading, onChange, onSubmit }: Props) {
           ))}
         </Select>
       </div>
-      <div className="mt-4 flex justify-end">
-        <Button type="submit" variant="primary" disabled={loading || value.query.trim().length < 3} icon={<Play size={16} />}>
+      <div className="mt-4 flex justify-stretch sm:justify-end">
+        <Button className="w-full sm:w-auto" type="submit" variant="primary" disabled={loading || value.query.trim().length < 3} icon={<Play size={16} />}>
           Start job
         </Button>
       </div>

@@ -149,30 +149,30 @@ export default function App() {
   return (
     <ErrorBoundary>
       <main className="min-h-screen bg-[#09090b] text-zinc-50">
-        <div className="mx-auto flex max-w-[1500px] flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <div className="mx-auto flex w-full max-w-[1380px] flex-col gap-5 px-3 py-4 sm:gap-6 sm:px-6 sm:py-6 lg:px-8">
+          <header className="flex flex-col gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-zinc-900">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-zinc-900">
                 <Factory size={20} className="text-violet-300" />
               </div>
               <div>
-                <h1 className="text-2xl font-semibold tracking-normal text-zinc-50">Trace</h1>
+                <h1 className="text-xl font-semibold tracking-normal text-zinc-50 sm:text-2xl">Trace</h1>
                 <p className="text-sm text-zinc-400">AI-powered B2B lead factory</p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 sm:justify-end">
               <Badge tone="emerald">Public business data</Badge>
               <Badge tone="violet">Gemini or Groq</Badge>
               <Badge tone="zinc">Supabase Free Tier</Badge>
             </div>
           </header>
 
-          <section className="grid gap-5 xl:grid-cols-[1fr_360px]">
+          <section className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
             <JobForm packs={packs} value={jobInput} loading={loadingJob} onChange={setJobInput} onSubmit={startJob} />
             <RecentJobs jobs={recentJobs} onSelect={(job) => refreshJob(job.id, true)} />
           </section>
 
-          <section className="grid gap-5 lg:grid-cols-[1fr_320px]">
+          <section className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
             <JobProgress job={currentJob} />
             <CompliancePanel />
           </section>
@@ -209,14 +209,14 @@ export default function App() {
 
 function RecentJobs({ jobs, onSelect }: { jobs: Job[]; onSelect: (job: Job) => void }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-zinc-900 p-5">
+    <div className="min-w-0 rounded-lg border border-white/10 bg-zinc-900 p-4 sm:p-5">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-sm font-semibold text-zinc-100">Recent jobs</h2>
         <History size={16} className="text-zinc-500" />
       </div>
       <div className="space-y-2">
         {jobs.map((job) => (
-          <button key={job.id} onClick={() => onSelect(job)} className="w-full rounded-md border border-white/10 bg-zinc-950 p-3 text-left transition hover:bg-white/5">
+          <button key={job.id} onClick={() => onSelect(job)} className="w-full min-w-0 rounded-md border border-white/10 bg-zinc-950 p-3 text-left transition hover:bg-white/5">
             <div className="flex items-center justify-between gap-3">
               <span className="truncate text-sm text-zinc-200">{job.query}</span>
               <Badge tone={job.status === "completed" ? "emerald" : job.status === "failed" ? "red" : "amber"}>{job.status}</Badge>
@@ -232,7 +232,7 @@ function RecentJobs({ jobs, onSelect }: { jobs: Job[]; onSelect: (job: Job) => v
 
 function CompliancePanel() {
   return (
-    <div className="rounded-lg border border-white/10 bg-zinc-900 p-5">
+    <div className="rounded-lg border border-white/10 bg-zinc-900 p-4 sm:p-5">
       <div className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
         <ShieldCheck size={17} className="text-emerald-300" />
         Collection rules

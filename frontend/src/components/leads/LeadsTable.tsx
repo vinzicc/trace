@@ -19,13 +19,13 @@ type Props = {
 
 export function LeadsTable({ leads, total, loading, quality, preset, onQualityChange, onPresetChange, onRefresh, exportUrl }: Props) {
   return (
-    <div className="rounded-lg border border-white/10 bg-zinc-900">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-4">
-        <div>
+    <div className="min-w-0 overflow-hidden rounded-lg border border-white/10 bg-zinc-900">
+      <div className="flex flex-col gap-3 border-b border-white/10 p-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="min-w-0">
           <h2 className="text-base font-semibold text-zinc-50">Lead results</h2>
           <p className="text-sm text-zinc-500">{total} leads found</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid w-full gap-2 sm:grid-cols-2 lg:w-auto lg:grid-cols-[150px_220px_auto_auto]">
           <Select value={quality} onChange={(event) => onQualityChange(event.target.value)}>
             <option value="">All quality</option>
             <option value="qualified">Qualified</option>
@@ -39,10 +39,11 @@ export function LeadsTable({ leads, total, loading, quality, preset, onQualityCh
             <option value="starter">Starter CSV</option>
             <option value="subscription">Subscription CSV</option>
           </Select>
-          <Button icon={<RefreshCw size={16} />} onClick={onRefresh} disabled={loading}>
+          <Button className="w-full" icon={<RefreshCw size={16} />} onClick={onRefresh} disabled={loading}>
             Refresh
           </Button>
           <Button
+            className="w-full"
             variant="primary"
             icon={<TableProperties size={16} />}
             disabled={!exportUrl}
@@ -54,8 +55,8 @@ export function LeadsTable({ leads, total, loading, quality, preset, onQualityCh
           </Button>
         </div>
       </div>
-      <div className="table-scrollbar overflow-auto">
-        <table className="min-w-[1200px] w-full border-collapse text-left text-sm">
+      <div className="table-scrollbar max-w-full overflow-x-auto">
+        <table className="w-full min-w-[1120px] border-collapse text-left text-sm">
           <thead className="sticky top-0 z-10 bg-zinc-950 text-xs uppercase text-zinc-500">
             <tr>
               {["Company", "Website", "Niche", "City", "Contact", "WhatsApp", "Platform", "Signals", "AI Score", "Quality", "Best Pitch Angle", "Last Checked"].map((header) => (
@@ -96,12 +97,12 @@ function LeadRow({ lead }: { lead: Lead }) {
   return (
     <tr className="border-b border-white/5 transition hover:bg-white/[0.03]">
       <td className="max-w-[220px] px-4 py-4">
-        <div className="font-medium text-zinc-100">{lead.company_name || lead.domain}</div>
+        <div className="truncate font-medium text-zinc-100">{lead.company_name || lead.domain}</div>
         <div className="truncate text-xs text-zinc-500">{lead.core_offering || lead.domain}</div>
       </td>
-      <td className="px-4 py-4">
-        <a href={lead.website_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-zinc-300 hover:text-violet-300">
-          {lead.domain}
+      <td className="max-w-[190px] px-4 py-4">
+        <a href={lead.website_url} target="_blank" rel="noreferrer" className="inline-flex max-w-full items-center gap-1 text-zinc-300 hover:text-violet-300">
+          <span className="truncate">{lead.domain}</span>
           <ExternalLink size={13} />
         </a>
       </td>
@@ -117,7 +118,7 @@ function LeadRow({ lead }: { lead: Lead }) {
       <td className="px-4 py-4 text-zinc-300">{lead.whatsapp ? "Yes" : "No"}</td>
       <td className="px-4 py-4 text-zinc-300">{lead.platform_signal || "-"}</td>
       <td className="px-4 py-4">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {lead.chatbot_detected ? <Badge tone="violet">Chat</Badge> : null}
           {lead.booking_detected ? <Badge tone="emerald">Booking</Badge> : null}
           {lead.contact_form_detected ? <Badge tone="zinc">Form</Badge> : null}
@@ -133,7 +134,7 @@ function LeadRow({ lead }: { lead: Lead }) {
       <td className="max-w-[280px] px-4 py-4 text-zinc-300">
         <div className="flex items-start gap-2">
           <Bot className="mt-0.5 shrink-0 text-zinc-500" size={15} />
-          <span>{lead.best_pitch_angle || lead.conversion_issue || "-"}</span>
+          <span className="line-clamp-2">{lead.best_pitch_angle || lead.conversion_issue || "-"}</span>
         </div>
       </td>
       <td className="px-4 py-4 text-zinc-500">{formatDate(lead.last_checked_at)}</td>
